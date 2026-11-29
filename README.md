@@ -20,6 +20,7 @@ Widget đồng hồ & lịch hiện đại cho KDE Plasma 6 (hỗ trợ tùy ch�
 - **Định dạng ngày & giao diện taskbar (Date Format & Taskbar Appearance):**
   - Nhiều mẫu ngày tháng có sẵn và hỗ trợ nhập định dạng tùy chỉnh (`dd`, `MM`, `yyyy`, `ddd`, `dddd`, `MMM`, `MMMM`...) có xem trước trực tiếp.
   - Tùy chọn hiển thị ngày trên panel, chuyển đổi kiểu hiển thị **2 dòng (trên dưới — mặc định)** hoặc **1 dòng (ngang)** có xem trước trực tiếp; tùy chỉnh phông chữ, cỡ chữ (tự động vừa chiều cao panel hoặc chỉnh tay), kiểu chữ đậm/nghiêng riêng cho giờ và ngày.
+  - **Hỗ trợ thanh taskbar dọc (Vertical Panel):** tự động tối ưu không gian bằng cách chỉ hiển thị giờ (`HH:MM`, ẩn giây và ngày tháng trên panel), tự động co cỡ chữ vừa chiều rộng panel và tự động khóa các tùy chọn không áp dụng trong cài đặt.
 - **Lịch Việt Nam & Ngày lễ Tết (Vietnamese Lunar Calendar & Holidays):**
   - Tùy chọn hiển thị Âm lịch Việt Nam (UTC+7, thuật toán thiên văn học) và các ngày lễ Tết Việt Nam (Tết Dương lịch, Đêm Giao thừa, Tết Nguyên Đán, Giỗ Tổ Hùng Vương 10/3 ÂL, 30/4, 1/5, Quốc khánh 2/9, Rằm tháng Giêng, Phật Đản, Vu Lan, Trung Thu, 20/10, 20/11, Ông Công Ông Táo...).
   - Tùy chỉnh ngày bắt đầu của tuần (Chủ Nhật đến Thứ Bảy, mặc định Thứ Hai) kèm tùy chọn hiển thị số tuần ISO.

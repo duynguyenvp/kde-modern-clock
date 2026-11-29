@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
@@ -8,6 +9,8 @@ import "../code/i18n.js" as I18n
 
 KCM.SimpleKCM {
     id: appearancePage
+
+    readonly property bool isVerticalPanel: Plasmoid.formFactor === PlasmaCore.Types.Vertical
 
     property string cfg_displayLayout: "two_lines"
     property string cfg_timeFontFamily
@@ -146,6 +149,7 @@ KCM.SimpleKCM {
             id: displayLayoutCombo
             Kirigami.FormData.label: I18n.tr(appearancePage.lang, "labelDisplayLayout")
             Layout.fillWidth: true
+            enabled: !appearancePage.isVerticalPanel
             model: [
                 { id: "two_lines", label: I18n.tr(appearancePage.lang, "layoutTwoLines") },
                 { id: "one_line", label: I18n.tr(appearancePage.lang, "layoutOneLine") }
@@ -177,13 +181,14 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: timeAutoSizeCheck
             Kirigami.FormData.label: I18n.tr(appearancePage.lang, "labelFontSize")
+            enabled: !appearancePage.isVerticalPanel
             text: I18n.tr(appearancePage.lang, "autoPanelHeight")
         }
 
         QQC2.SpinBox {
             id: timeFontSizeSpin
             Kirigami.FormData.label: I18n.tr(appearancePage.lang, "labelManualSize")
-            enabled: !timeAutoSizeCheck.checked
+            enabled: !appearancePage.isVerticalPanel && !timeAutoSizeCheck.checked
             from: 8
             to: 72
             editable: true
@@ -214,6 +219,7 @@ KCM.SimpleKCM {
             id: dateFontCombo
             Kirigami.FormData.label: I18n.tr(appearancePage.lang, "labelFontFamily")
             Layout.fillWidth: true
+            enabled: !appearancePage.isVerticalPanel
             model: appearancePage.fontList
             textRole: "label"
             onActivated: function(index) {
@@ -224,13 +230,14 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: dateAutoSizeCheck
             Kirigami.FormData.label: I18n.tr(appearancePage.lang, "labelFontSize")
+            enabled: !appearancePage.isVerticalPanel
             text: I18n.tr(appearancePage.lang, "autoPanelHeight")
         }
 
         QQC2.SpinBox {
             id: dateFontSizeSpin
             Kirigami.FormData.label: I18n.tr(appearancePage.lang, "labelManualSize")
-            enabled: !dateAutoSizeCheck.checked
+            enabled: !appearancePage.isVerticalPanel && !dateAutoSizeCheck.checked
             from: 7
             to: 48
             editable: true
@@ -238,6 +245,7 @@ KCM.SimpleKCM {
 
         RowLayout {
             Kirigami.FormData.label: I18n.tr(appearancePage.lang, "labelFontStyle")
+            enabled: !appearancePage.isVerticalPanel
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.CheckBox {

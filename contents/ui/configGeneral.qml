@@ -3,11 +3,15 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.plasmoid
 import "../code/i18n.js" as I18n
 import "../code/timeUtils.js" as TimeUtils
 
 KCM.SimpleKCM {
     id: generalPage
+
+    readonly property bool isVerticalPanel: Plasmoid.formFactor === PlasmaCore.Types.Vertical
 
     property string cfg_language
     property bool cfg_use24HourFormat
@@ -25,7 +29,7 @@ KCM.SimpleKCM {
     readonly property bool customTzValid: TimeUtils.isValidTimezone(cfg_customTimezone)
     readonly property string previewTz: TimeUtils.getEffectiveTimezone(cfg_useSystemTimezone, cfg_customTimezone, lang)
     readonly property var previewParts: TimeUtils.getZonedParts(new Date(), previewTz)
-    readonly property string previewTime: TimeUtils.formatTime(previewParts, cfg_use24HourFormat, cfg_showSeconds).full
+    readonly property string previewTime: TimeUtils.formatTime(previewParts, cfg_use24HourFormat, cfg_showSeconds && !isVerticalPanel).full
     readonly property string previewDate: TimeUtils.formatDate(
         previewParts,
         TimeUtils.getEffectiveDateFormat(cfg_useCustomDateFormat, cfg_dateFormatPreset, cfg_customDateFormat),
@@ -82,7 +86,7 @@ KCM.SimpleKCM {
             spacing: 2
 
             QQC2.Label {
-                text: generalPage.previewTime + (cfg_showDateInPanel ? ("   •   " + generalPage.previewDate) : "")
+                text: generalPage.previewTime + ((cfg_showDateInPanel && !generalPage.isVerticalPanel) ? ("   •   " + generalPage.previewDate) : "")
                 font.bold: true
                 font.pixelSize: 15
             }
@@ -139,7 +143,17 @@ KCM.SimpleKCM {
 
         QQC2.CheckBox {
             id: showSecondsCheck
+            enabled: !generalPage.isVerticalPanel
             text: I18n.tr(generalPage.lang, "showSeconds")
+        }
+
+        QQC2.Label {
+            visible: generalPage.isVerticalPanel
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            font.pixelSize: 11
+            opacity: 0.72
+            text: I18n.tr(generalPage.lang, "showSecondsVerticalHint")
         }
 
         // ===== DATE FORMAT =====
@@ -151,7 +165,17 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: showDateCheck
             Kirigami.FormData.label: I18n.tr(generalPage.lang, "labelPanel")
+            enabled: !generalPage.isVerticalPanel
             text: I18n.tr(generalPage.lang, "showDateInPanel")
+        }
+
+        QQC2.Label {
+            visible: generalPage.isVerticalPanel
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            font.pixelSize: 11
+            opacity: 0.72
+            text: I18n.tr(generalPage.lang, "showDateVerticalHint")
         }
 
         QQC2.ComboBox {

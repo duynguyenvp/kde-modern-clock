@@ -52,8 +52,12 @@ PlasmoidItem {
         customDateFormat
     )
 
+    readonly property bool isVerticalPanel: Plasmoid.formFactor === PlasmaCore.Types.Vertical
+    readonly property bool effectiveShowSecondsInPanel: showSeconds && !isVerticalPanel
+
     readonly property var timeParts: TimeUtils.getZonedParts(currentDate, effectiveTimezone)
     readonly property var timeFormatted: TimeUtils.formatTime(timeParts, use24HourFormat, showSeconds)
+    readonly property var panelTimeFormatted: TimeUtils.formatTime(timeParts, use24HourFormat, effectiveShowSecondsInPanel)
     readonly property string formattedDate: TimeUtils.formatDate(timeParts, effectiveDateFormat, effectiveLanguage)
     readonly property string timezoneOffsetLabel: TimeUtils.getTimezoneOffsetLabel(currentDate, effectiveTimezone)
     readonly property var todayLunar: VnCal.convertSolar2Lunar(timeParts.day, timeParts.month, timeParts.year)

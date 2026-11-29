@@ -10,24 +10,25 @@ MouseArea {
 
     readonly property bool isVertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
     readonly property bool isHorizontal: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
+    readonly property bool effectiveShowDateInPanel: root.showDateInPanel && !isVertical
     readonly property bool useStackedLayout: isVertical
-        || !root.showDateInPanel
+        || !effectiveShowDateInPanel
         || (root.displayLayout !== "one_line" && height >= Kirigami.Units.gridUnit * 2)
 
-    readonly property int horizontalPadding: Kirigami.Units.smallSpacing
+    readonly property int horizontalPadding: isVertical ? 2 : Kirigami.Units.smallSpacing
     readonly property int verticalPadding: Math.max(2, Math.floor(Kirigami.Units.smallSpacing / 2))
 
     readonly property real activeContentWidth: useStackedLayout ? contentColumn.implicitWidth : contentRow.implicitWidth
     readonly property real activeContentHeight: useStackedLayout ? contentColumn.implicitHeight : contentRow.implicitHeight
 
     readonly property int computedTimePixelSize: {
+        if (isVertical) {
+            return Math.max(13, Math.min(24, Math.floor(width * 0.42)));
+        }
         if (!root.timeAutoFontSize) {
             return Math.max(8, Math.min(72, root.timeFontSize));
         }
-        if (isVertical) {
-            return Math.max(10, Math.min(18, Math.floor(width * 0.28)));
-        }
-        if (useStackedLayout && root.showDateInPanel) {
+        if (useStackedLayout && effectiveShowDateInPanel) {
             return Math.max(11, Math.min(20, Math.floor(height * 0.44)));
         }
         return Math.max(12, Math.min(24, Math.floor(height * 0.60)));
@@ -60,12 +61,14 @@ MouseArea {
     implicitWidth: Math.ceil(activeContentWidth) + horizontalPadding * 2
     implicitHeight: Math.ceil(activeContentHeight) + verticalPadding * 2
 
-    Layout.minimumWidth: isVertical ? Kirigami.Units.gridUnit * 2 : implicitWidth
+    Layout.minimumWidth: isVertical ? 0 : implicitWidth
     Layout.preferredWidth: isVertical ? -1 : implicitWidth
     Layout.maximumWidth: isVertical ? -1 : implicitWidth
+    Layout.fillWidth: isVertical
 
     Layout.minimumHeight: isHorizontal ? Kirigami.Units.gridUnit : implicitHeight
     Layout.preferredHeight: isHorizontal ? -1 : implicitHeight
+    Layout.fillHeight: isHorizontal
 
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton
@@ -96,13 +99,15 @@ MouseArea {
         PlasmaComponents.Label {
             id: timeLabelStacked
             Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: compactRoot.isVertical
             Layout.maximumWidth: compactRoot.isVertical ? parent.width : -1
-            text: root.timeFormatted.full
+            text: root.panelTimeFormatted.full
             font.family: compactRoot.effectiveTimeFontFamily
             font.pixelSize: compactRoot.computedTimePixelSize
             font.bold: root.timeFontBold
             font.italic: root.timeFontItalic
             fontSizeMode: compactRoot.isVertical ? Text.HorizontalFit : Text.FixedSize
+            minimumPixelSize: 7
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideNone
             color: Kirigami.Theme.textColor
@@ -110,8 +115,9 @@ MouseArea {
 
         PlasmaComponents.Label {
             id: dateLabelStacked
-            visible: root.showDateInPanel
+            visible: compactRoot.effectiveShowDateInPanel
             Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: compactRoot.isVertical
             Layout.maximumWidth: compactRoot.isVertical ? parent.width : -1
             text: root.formattedDate
             font.family: compactRoot.effectiveDateFontFamily
@@ -119,6 +125,7 @@ MouseArea {
             font.bold: root.dateFontBold
             font.italic: root.dateFontItalic
             fontSizeMode: compactRoot.isVertical ? Text.HorizontalFit : Text.FixedSize
+            minimumPixelSize: 6
             horizontalAlignment: Text.AlignHCenter
             elide: compactRoot.isVertical ? Text.ElideRight : Text.ElideNone
             color: compactRoot.dateTextColor
@@ -133,7 +140,7 @@ MouseArea {
         visible: !compactRoot.useStackedLayout
 
         PlasmaComponents.Label {
-            text: root.timeFormatted.full
+            text: root.panelTimeFormatted.full
             font.family: compactRoot.effectiveTimeFontFamily
             font.pixelSize: compactRoot.computedTimePixelSize
             font.bold: root.timeFontBold
@@ -142,7 +149,7 @@ MouseArea {
         }
 
         Rectangle {
-            visible: root.showDateInPanel
+            visible: compactRoot.effectiveShowDateInPanel
             Layout.alignment: Qt.AlignVCenter
             implicitWidth: 1
             implicitHeight: Math.max(10, Math.round(compactRoot.height * 0.45))
@@ -151,7 +158,7 @@ MouseArea {
         }
 
         PlasmaComponents.Label {
-            visible: root.showDateInPanel
+            visible: compactRoot.effectiveShowDateInPanel
             text: root.formattedDate
             font.family: compactRoot.effectiveDateFontFamily
             font.pixelSize: compactRoot.computedDatePixelSize
